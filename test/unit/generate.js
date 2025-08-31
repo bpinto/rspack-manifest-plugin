@@ -130,3 +130,44 @@ test('should generate manifest with "entrypoints" key', async (t) => {
     }
   });
 });
+
+test('should expose source filename', async (t) => {
+  const config = {
+    context: __dirname,
+    entry: '../fixtures/import_image.js',
+    module: {
+      rules: [
+        {
+          test: /\.(svg)/,
+          type: 'asset/resource'
+        }
+      ]
+    },
+    output: {
+      assetModuleFilename: `images/[name].[hash:4][ext]`,
+      path: join(outputPath, 'sourceFilename')
+    }
+  };
+
+  const { manifest, stats } = await compile(config, t, {
+    generate(seed, files) {
+      return files.reduce((man, file) => {
+        man[file.name] = {
+          file: file.path,
+          sourceFilename: file.sourceFilename
+        };
+        return man;
+      }, seed);
+    }
+  });
+
+  t.deepEqual(manifest, {
+    'images/manifest.svg': {
+      file: 'images/manifest.14ca.svg',
+      sourceFilename: '../../assets/manifest.svg',
+    },
+    'main.js': {
+      file: 'main.js',
+    },
+  });
+});

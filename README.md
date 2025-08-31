@@ -218,6 +218,7 @@ This plugin utilizes the following object structure to work with files. Many opt
   isModuleAsset: boolean;
   name: string | null;
   path: string;
+  sourceFilename?: string;
 }
 ```
 

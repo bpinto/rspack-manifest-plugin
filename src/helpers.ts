@@ -12,6 +12,7 @@ export interface FileDescriptor {
   isModuleAsset: boolean;
   name: string;
   path: string;
+  sourceFilename?: string;
 }
 
 export interface CompilationAssetInfo extends AssetInfo {
@@ -71,7 +72,8 @@ const reduceAssets = (
       isInitial: false,
       isModuleAsset: true,
       name,
-      path: asset.name
+      path: asset.name,
+      sourceFilename: asset.info.sourceFilename
     });
   }
 
